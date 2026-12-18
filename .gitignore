@@ -1,0 +1,23 @@
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Extracted rules (mailbox data, never commit), wherever they were written
+output*/
+*.rwz
+*.csv
+*.json
+* raw/
+# Generated <mailbox>.ps1 scripts; the project's own scripts are kept
+*.ps1
+!build.ps1
+
+# Local Claude Code settings
+.claude/
