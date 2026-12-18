@@ -13,6 +13,8 @@ backed-up OST or PST and it writes an `.rwz` file you can import straight back
 into Outlook, a PowerShell script that recreates the rules in Exchange Online,
 or both, plus an optional CSV checklist and JSON of every decoded rule.
 
+![Outlook-Rules-Recovery recovering 6 rules from an OST, with the steps to restore them](images/sample-output.png)
+
 ## Why
 
 Outlook rules can get corrupted. When that happens, Outlook may show this:
@@ -22,6 +24,8 @@ Outlook rules can get corrupted. When that happens, Outlook may show this:
 > server. Which rules do you want to keep?
 >
 > **Client** | **Server** | **Cancel**
+
+![Outlook Rules Wizard asking whether to keep the client or server rules](images/rules-wizard.png)
 
 Whichever you pick, the other set is discarded. If the prompt keeps coming
 back, the usual advice is to run `outlook.exe /cleanrules`, which does exactly
@@ -57,6 +61,22 @@ getting them out is the hard part.
 Outlook-Rules-Recovery reads the OST or PST file directly with [libpff](https://github.com/libyal/libpff).
 Outlook doesn't need to be installed or connected. The file is opened
 read-only, and only the hidden rule items are read: mail is skipped unread.
+
+### Finding an older OST or PST
+
+The file only needs to date from before the rules were lost. Places one often
+turns up:
+
+- **A system image or disk backup.** Mount the image (Windows Backup's
+  `.vhdx` files attach in Disk Management under Action > Attach VHD; Veeam,
+  Macrium and similar tools have their own mount option) and look in
+  `Users\<name>\AppData\Local\Microsoft\Outlook`.
+- **An old PC or drive**, or a profile folder kept after a reinstall.
+- **A PST that was an account's own data file**, such as a POP account's,
+  which keeps that account's rules. A PST made with Outlook's Import/Export
+  holds mail only, not rules.
+
+Copy the file anywhere and point Outlook-Rules-Recovery at the copy.
 
 ## Usage
 
@@ -133,8 +153,8 @@ there too (`--ps1`). Use one method per mailbox, not both.
 
 The console lists each mailbox folder with its rule count and any problems,
 grouped, then ends with **What to do next**: the exact import steps and
-commands for the files it wrote. Add `-v` to see every rule with its conditions
-and actions.
+commands for the files it wrote, as in the screenshot at the top. Add `-v` to
+see every rule with its conditions and actions.
 
 ### Importing the .rwz
 
@@ -313,6 +333,13 @@ The self-check runs on its own too, with synthetic data:
 
 ```powershell
 .\.venv\Scripts\python test_outlook_rules_recovery.py
+```
+
+To retake the screenshot at the top, run the demo in a console. It prints a
+real run with made-up rules, reads no mailbox, and writes only to a temp folder:
+
+```powershell
+.\.venv\Scripts\python screenshot_demo.py
 ```
 
 To bump the version, edit `__version__` in `outlook_rules_recovery.py` and nothing else.

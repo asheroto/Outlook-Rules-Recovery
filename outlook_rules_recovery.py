@@ -18,8 +18,8 @@ except ImportError:
              "or install it: python -m pip install -r requirements.txt")
 
 __version__ = "1.0.0"
-DONATE = "If this saved your rules, your time, or a headache, please consider sponsoring the project:"
-DONATE_URL = "https://github.com/sponsors/asheroto"  # on its own line so it never wraps mid-link
+# 116 characters, so it fits on one line in a 120-column console without wrapping the link
+DONATE = "If this saved your rules, your time, or a headache, please consider sponsoring: https://github.com/sponsors/asheroto"
 
 NID_TYPE_ASSOC_MESSAGE = 0x08
 DECODED_CLASSES = ("IPM.Rule.Message", "IPM.ExtendedRule.Message", "IPM.Rule.Version2.Message")
@@ -1161,8 +1161,7 @@ def write_ps1(path, ost_path, rules):
             '    Write-Output "[ok] Disconnected from Exchange Online."',
             "}",
             # Single-quoted through ps_str, so a "$" in the text isn't read as a PowerShell variable.
-            f"if (-not $preview) {{ Write-Host ''; Write-Host {ps_str(DONATE)} -ForegroundColor Yellow; "
-            f"Write-Host {ps_str('  ' + DONATE_URL)} -ForegroundColor Yellow }}"]
+            f"if (-not $preview) {{ Write-Host ''; Write-Host {ps_str(DONATE)} -ForegroundColor Yellow }}"]
     # Text mode already turns \n into \r\n on Windows; writing \r\n here doubled every line.
     path.write_text("\n".join(head + lines + tail) + "\n", encoding="utf-8-sig")
     return made, commented, dict(reasons), manual
@@ -1510,7 +1509,7 @@ def main():
           f"{'COMPLETED WITH ' + str(problems) + ' PROBLEM(S)' if problems else 'COMPLETE'} ({elapsed(t0)}).")
     print(f"Written to {args.out}: {', '.join(files)}" if files else "Nothing was written.")
     if files:
-        print("\n" + paint(DONATE, "93") + "\n" + paint("  " + DONATE_URL, "93"))
+        print("\n" + paint(DONATE, "93"))
     return 1 if problems else 0
 
 
